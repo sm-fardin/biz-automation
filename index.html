@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Automation — chatbot orders, invoices &amp; stock</title>
+<meta name="description" content="A small-business automation demo: a rule-based chatbot takes orders, makes invoices, and updates stock automatically. A learning project by SM Fardin.">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c05b2e">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">Small business automation · Learning project · Demo shop</p>
+  <h1>Shop automation</h1>
+  <p class="lede">A visitor chats with the shop helper, places an order, and gets an invoice — and the stock, the order list and the daily totals update by themselves. The chatbot is <strong>rule-based</strong>: it follows fixed rules in this page's JavaScript. It is not a person, not a hosted AI model, and it does not call any AI service.</p>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="shop" role="tab" aria-selected="true">Shop chat</button>
+    <button class="tab" data-tab="dashboard" role="tab" aria-selected="false">Owner dashboard</button>
+  </div>
+
+  <section id="panel-shop" class="panel">
+    <div class="shop-grid">
+      <div class="card">
+        <h2>Our products (demo)</h2>
+        <p class="muted">Sample products and prices — a real shop owner edits them in <code>logic.js</code>.</p>
+        <ul id="shop-products"></ul>
+        <p class="muted">Open every day, 9:00 AM – 9:00 PM. Delivery inside Dhaka, ৳60 per order.</p>
+        <p>Try saying:</p>
+        <div class="chips">
+          <button type="button" data-say="What is the price of a notebook?">Price of notebook</button>
+          <button type="button" data-say="What are your hours?">Hours</button>
+          <button type="button" data-say="I want to order 2 notebooks">Order 2 notebooks</button>
+        </div>
+      </div>
+      <div class="card chat-card">
+        <h2>Chat with the shop helper</h2>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="chat-form">
+          <input id="chat-input" type="text" placeholder="Type here — e.g. “I want to order”" autocomplete="off">
+          <button type="submit">Send</button>
+        </form>
+        <p class="muted">The helper asks for your name and WhatsApp number, then places the order and shows your invoice. Nothing leaves your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-dashboard" class="panel" hidden>
+    <div class="summary" aria-label="Today's totals">
+      <div><span>Orders today</span><strong id="d-orders">0</strong></div>
+      <div><span>Billed today</span><strong id="d-billed">৳0.00</strong></div>
+      <div><span>Received today</span><strong id="d-received">৳0.00</strong></div>
+      <div><span>Outstanding</span><strong id="d-outstanding">৳0.00</strong></div>
+    </div>
+
+    <div class="card">
+      <h2>Follow-ups due</h2>
+      <p class="muted">Unpaid orders whose follow-up date (2 days after ordering) has arrived.</p>
+      <ul id="followups"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Orders</h2>
+      <p id="no-orders">No orders yet — place one in the Shop chat tab.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>WhatsApp</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+          <tbody id="order-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Stock</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Price</th><th>In stock</th><th>Status</th></tr></thead>
+          <tbody id="stock-rows"></tbody>
+        </table>
+      </div>
+      <p><button id="reset-demo" type="button">Reset demo data</button></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built by SM Fardin as a JavaScript learning project — <a href="https://fardin6490.github.io/sm_fardin/">portfolio</a>. All data stays in your browser (localStorage). Read the README for what is automated here, and what a real AI chatbot would need.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
